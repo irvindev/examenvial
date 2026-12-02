@@ -20,6 +20,9 @@ return [
     'smtp_usuario'   => 'hola@examenvial.site',
     'smtp_clave'     => '',
 
+    // Despliegue automático (webhook de GitHub). Genera uno con: openssl rand -hex 32
+    'deploy_secreto' => '',
+
     // Opcional
     // 'yape_titular' => 'Nombre como aparece en Yape',
 ];

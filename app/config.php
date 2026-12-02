@@ -33,6 +33,7 @@ $config = [
     'smtp_usuario'   => '',
     'smtp_clave'     => '',
     'horas_enlace'   => 24,            // validez del enlace de verificación
+    'deploy_secreto' => '',            // secreto del webhook de GitHub (api/desplegar.php); vacío = desactivado
 ];
 
 if (is_file(__DIR__ . '/config.local.php')) {

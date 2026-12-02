@@ -17,8 +17,9 @@ git commit -m "Describe el cambio"
 git push
 ```
 
-El servidor se actualiza con `git pull` (automático si está activado el workflow
-`.github/workflows/deploy.yml`, o a mano desde la Terminal de cPanel):
+El servidor se actualiza solo: GitHub llama al webhook `https://examenvial.site/api/desplegar.php`,
+que ejecuta `git pull` (registro en `data/despliegue.log`). Requiere `deploy_secreto` en `app/config.local.php`
+y el mismo secreto en GitHub > Settings > Webhooks. A mano, desde la Terminal de cPanel:
 
 ```
 cd ~/public_html/wi-site/examenvial && git pull --ff-only origin main
