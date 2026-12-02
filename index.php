@@ -26,7 +26,7 @@ $datosApp = [
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ExamenVial – Simulador del Examen de Conocimientos 2026</title>
+  <title>ExamenVial – - Simulador del Examen de Conocimientos 2026</title>
   <meta name="description" content="Practica gratis el examen de reglas de tránsito para todas las categorías de licencia de conducir en Perú.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
