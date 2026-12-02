@@ -1,0 +1,15 @@
+# Datos privados: contraseñas de la base de datos y del correo (se crea a mano en cada servidor)
+app/config.local.php
+
+# Generados / locales
+data/correos/
+herramientas/node_modules/
+herramientas/salida/
+*.zip
+*.log
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

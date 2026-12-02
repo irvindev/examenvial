@@ -1,0 +1,13 @@
+{
+  "name": "facilito-mtc-extractor",
+  "private": true,
+  "type": "module",
+  "description": "Extrae las preguntas de los balotarios PDF del MTC hacia js/balotario.js",
+  "scripts": {
+    "extraer": "node extract.mjs ../balotarios salida && node build.mjs salida .."
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "pdfjs-dist": "4.10.38"
+  }
+}

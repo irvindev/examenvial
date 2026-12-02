@@ -1,0 +1,17 @@
+DirectoryIndex index.php
+Options -Indexes
+
+# No servir archivos ocultos (.git, .gitignore, .github, ...) ni documentación del repositorio
+RedirectMatch 404 "(^|/)\.(?!well-known/)"
+<FilesMatch "\.(md|yml|yaml|lock)$">
+  Require all denied
+</FilesMatch>
+
+# Forzar HTTPS en el dominio real (no afecta a localhost)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} examenvial\.site$ [NC]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
