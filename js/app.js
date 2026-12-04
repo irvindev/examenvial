@@ -82,6 +82,7 @@ function iniciarApp(D) {
 
   let modo = "examen";
   let categoria = leer("facilito-cat", "A-I");
+  let numOpcion = "oficial"; // opción de "Número de preguntas" elegida en la configuración
   if (!catPorId(categoria)) categoria = "A-I";
   let estado = null;
   let reloj = null;
@@ -145,7 +146,7 @@ function iniciarApp(D) {
 
   function prepararConfig(m) {
     modo = m;
-    $("#cfg-num").value = "oficial"; // cada vez que se entra, por defecto el formato oficial
+    numOpcion = "oficial"; // cada vez que se entra, por defecto el formato oficial
     $("#config-title").textContent = m === "examen" ? "Simulacro de examen" : "Modo práctica";
     pintarSelectorCategoria();
   }
@@ -153,7 +154,7 @@ function iniciarApp(D) {
   function elegirCategoria(id) {
     categoria = id;
     guardar("facilito-cat", id);
-    $("#cfg-num").value = "oficial";
+    numOpcion = "oficial";
     pintarSelectorCategoria();
   }
 
@@ -174,21 +175,27 @@ function iniciarApp(D) {
       ? `Formato oficial ${c.id}: ${formatoOficial(c)}. Tienes ${total} minutos y necesitas ${minimoAprobar(total)} de ${total} correctas para aprobar. Las respuestas se muestran al final.`
       : "Sin límite de tiempo. Cada respuesta se corrige al momento y se muestra su fundamento legal cuando el balotario lo indica.";
 
-    // Sin acceso completo: solo formato oficial o práctica corta
-    const sel = $("#cfg-num");
-    const todas = sel.querySelector('option[value="todas"]');
-    todas.hidden = todas.disabled = !acceso.acceso_total;
     $("#cfg-nota").textContent = acceso.acceso_total ? ""
       : acceso.usos_gratis_restantes > 0 ? "🎁 Este será tu intento gratuito. El balotario completo y el repaso de falladas requieren acceso completo."
       : `🔒 Ya usaste tu práctica gratuita. Habilita tu cuenta por S/ ${D.pago.precio} para seguir practicando.`;
 
     // opción de repasar errores de esta categoría
     const nFallos = acceso.acceso_total ? idsDe(c).filter((id) => fallos.has(id)).length : 0;
-    let opt = sel.querySelector('option[value="fallos"]');
-    if (nFallos) {
-      if (!opt) { opt = el("option"); opt.value = "fallos"; sel.appendChild(opt); }
-      opt.textContent = `Repasar mis preguntas falladas (${nFallos})`;
-    } else if (opt) { if (sel.value === "fallos") sel.value = "oficial"; opt.remove(); }
+    // Sin acceso completo: solo formato oficial o práctica corta
+    const opciones = [["oficial", "Formato oficial"], ["10", "10 preguntas"], ["20", "20 preguntas"]];
+    if (acceso.acceso_total) opciones.push(["todas", "Todo el balotario"]);
+    if (nFallos) opciones.push(["fallos", `Mis falladas (${nFallos})`]);
+    if (!opciones.some(([v]) => v === numOpcion)) numOpcion = "oficial";
+    const cont2 = $("#cfg-num");
+    cont2.innerHTML = "";
+    opciones.forEach(([v, txt]) => {
+      const b = el("button", v === numOpcion ? "sel" : "", txt);
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", v === numOpcion);
+      b.addEventListener("click", () => { numOpcion = v; pintarSelectorCategoria(); });
+      cont2.appendChild(b);
+    });
   }
 
   $("#btn-start").addEventListener("click", () => iniciar());
@@ -203,7 +210,7 @@ function iniciarApp(D) {
       if (!confirmado) { abrirModal("modal-gratis"); return; }
     }
     const c = catPorId(categoria);
-    const opcion = extra?.opcion ?? $("#cfg-num").value;
+    const opcion = extra?.opcion ?? numOpcion;
     const errorEl = extra ? $("#prog-error") : $("#cfg-error");
     const btn = $("#btn-start");
     btn.disabled = true;

@@ -161,15 +161,10 @@ $datosApp = [
             <div class="cat-pick" id="cat-pick"></div>
             <p class="cat-desc" id="cat-desc"></p>
           </div>
-          <label class="field">
+          <div class="field">
             <span>Número de preguntas</span>
-            <select id="cfg-num">
-              <option value="oficial" selected>Formato oficial</option>
-              <option value="10">10 preguntas</option>
-              <option value="20">20 preguntas</option>
-              <option value="todas">Todo el balotario de la categoría</option>
-            </select>
-          </label>
+            <div class="cat-pick" id="cfg-num" role="radiogroup" aria-label="Número de preguntas"></div>
+          </div>
           <p class="cfg-nota" id="cfg-nota"></p>
           <button class="btn btn--primary btn--lg btn--block" id="btn-start">Comenzar</button>
           <p class="cfg-error" id="cfg-error" role="alert"></p>
